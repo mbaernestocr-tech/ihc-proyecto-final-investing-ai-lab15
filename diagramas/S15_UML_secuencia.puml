@@ -1,0 +1,86 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE SECUENCIA - BATD
+' =============================================
+skinparam actorStyle awesome
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam BoxPadding 15
+skinparam ParticipantPadding 20
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam sequenceGroupHeaderFontStyle bold
+
+' --- SECUENCIA Y FLECHAS ---
+skinparam sequence {
+    ArrowColor darkgreen
+    LifeLineBorderColor black
+    LifeLineBorderThickness 2.5
+    LifeLineBackgroundColor #FFFFFF
+    GroupBorderColor black
+    GroupBodyBackgroundColor #FFFFFF
+    GroupHeaderFontColor black
+    GroupBackgroundColor #FFFFFF
+}
+
+' --- PARTICIPANTES ---
+skinparam participant {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- ACTOR ---
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- DATABASE ---
+skinparam database {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Secuencia de la Actualizacion Diaria de Datos y de la Visita al Sitio
+participant "Workflow Actualizar datos (programado)" as W
+participant "Pipeline Python" as P
+participant "Yahoo Finance" as Y
+participant "Repositorio" as R
+participant "GitHub Pages" as G
+actor "Persona" as U
+W -> P : ejecuta cada dia habil
+P -> Y : descarga precios
+Y --> P : series historicas
+P -> P : entrena 36 modelos, optimiza carteras y valida el contrato
+alt contrato valido
+  P -> R : publica JSON en data_real
+  R -> G : despliega el sitio
+else validacion falla
+  P --> W : error
+  W --> R : conserva la ultima publicacion valida
+end
+U -> G : abre la URL del equipo y recibe HTML y JS
+U -> G : EIA.datos("archivo.json")
+G --> U : resultados ya calculados y fecha de corte
+@enduml

@@ -1,0 +1,67 @@
+{
+ "curso": "IHC",
+ "semestre": "2026-2",
+ "total_puntos": 20,
+ "criterios": [
+  {
+   "clave": "demo",
+   "criterio": "Demo desplegada",
+   "peso_pct": 20,
+   "puntos": 4,
+   "excelente_100": "Sitio público estable; todos los módulos funcionan de punta a punta",
+   "bueno_75": "Funciona con fallas menores",
+   "regular_50": "Varios módulos fallan",
+   "insuficiente_25": "No hay demo pública"
+  },
+  {
+   "clave": "repo_actions",
+   "criterio": "Repositorio y Actions",
+   "peso_pct": 15,
+   "puntos": 3,
+   "excelente_100": "Público, historial claro, Pages y Actions funcionando, QA en verde, README propio",
+   "bueno_75": "Público con Actions parcialmente funcionando",
+   "regular_50": "Repositorio sin Actions o QA en rojo",
+   "insuficiente_25": "No es público o no existe"
+  },
+  {
+   "clave": "arquitectura_codigo",
+   "criterio": "Arquitectura y código",
+   "peso_pct": 20,
+   "puntos": 4,
+   "excelente_100": "Módulos nuevos propios, explicados en el IDE, con pruebas",
+   "bueno_75": "Módulos propios con explicación parcial",
+   "regular_50": "Cambios mínimos o sin explicar",
+   "insuficiente_25": "Sin aporte propio visible"
+  },
+  {
+   "clave": "aplicacion_curso",
+   "criterio": "Aplicación de los temas del curso",
+   "peso_pct": 20,
+   "puntos": 4,
+   "excelente_100": "Temas T03–T14 visibles y con evidencia",
+   "bueno_75": "La mayoría de los temas visibles",
+   "regular_50": "Pocos temas visibles",
+   "insuficiente_25": "Ninguno visible"
+  },
+  {
+   "clave": "video",
+   "criterio": "Video",
+   "peso_pct": 15,
+   "puntos": 3,
+   "excelente_100": "Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web",
+   "bueno_75": "Cumple con fallas de audio o de duración",
+   "regular_50": "Falta una parte del guion",
+   "insuficiente_25": "No hay video o fue generado con IA"
+  },
+  {
+   "clave": "informe",
+   "criterio": "Informe final",
+   "peso_pct": 10,
+   "puntos": 2,
+   "excelente_100": "Completo, con mediciones antes/después y declaración de IA",
+   "bueno_75": "Completo sin mediciones",
+   "regular_50": "Incompleto",
+   "insuficiente_25": "No entregado"
+  }
+ ]
+}

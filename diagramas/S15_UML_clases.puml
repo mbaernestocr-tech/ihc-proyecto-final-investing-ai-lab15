@@ -1,0 +1,151 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE CLASES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+
+' --- FLECHAS ---
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+skinparam ArrowFontColor black
+
+' --- CLASE ---
+skinparam class {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+    AttributeFontStyle plain
+    StereotypeFontColor #333333
+    StereotypeFontSize 12
+    StereotypeFontStyle italic
+    HeaderBackgroundColor #FFFFFF
+    BorderThickness 2
+}
+
+' --- INTERFAZ ---
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+
+' --- CLASE ABSTRACTA ---
+skinparam abstract {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    HeaderBackgroundColor #FFFFFF
+}
+
+' --- ENUMERACIÓN ---
+skinparam enum {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    AttributeFontColor black
+    AttributeFontSize 12
+}
+
+' --- PAQUETE ---
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+' --- LEYENDA ---
+skinparam legendBackgroundColor #FFFFFF
+skinparam legendBorderColor black
+skinparam legendFontColor black
+skinparam legendFontSize 12
+
+title Diagrama de Clases del Proyecto Final de un Equipo sobre la Linea Base de Investing AI
+left to right direction
+class EquipoIHC {
+  + nombre : String
+  + usuarioGitHub : String
+  + commitPartida : String
+  + registrarMejora(m : Mejora) : void
+}
+class Hallazgo {
+  + descripcion : String
+  + heuristica : String
+  + severidad : int
+  + evidencia : String
+}
+class Mejora {
+  + modulo : String
+  + descripcion : String
+  + prototipoFigma : String
+  + aplicar() : void
+}
+class Medicion {
+  + metrica : String
+  + valorAntes : Decimal
+  + valorDespues : Decimal
+  + repeticiones : int = 3
+  + mediana() : Decimal
+}
+class Entregable <<abstract>> {
+  + tipo : String
+  + url : String
+  + verificar() : boolean
+}
+class Despliegue {
+  + urlPages : String
+  + workflowQA : String
+}
+class Repositorio {
+  + urlRepo : String
+  + licencia : String = "CC BY 4.0"
+}
+class Video {
+  + urlYouTube : String
+  + minutos : int
+  + resolucion : String
+}
+class CriterioRubrica {
+  + nombre : String
+  + peso : int
+  + puntos : Decimal
+}
+EquipoIHC "1" o-- "1..*" Hallazgo : documenta
+Hallazgo "1" --> "0..*" Mejora : origina
+Mejora "1" --> "1..*" Medicion : se mide con
+EquipoIHC "1" *-- "1" Despliegue
+EquipoIHC "1" *-- "1" Repositorio
+EquipoIHC "1" *-- "1..3" Video
+Entregable <|-- Despliegue
+Entregable <|-- Repositorio
+Entregable <|-- Video
+Entregable "1..*" --> "6" CriterioRubrica : se califica con
+@enduml

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si usa este material, cítelo así."
+title: "Proyecto final de IHC: Investing AI desplegado con GitHub Pages y GitHub Actions — Laboratorio 15"
+authors:
+  - family-names: "Cancho-Rodríguez"
+    given-names: "Ernesto D."
+date-released: "2026-12-04"
+license: CC-BY-4.0
+repository-code: "https://github.com/mbaernestocr-tech/ihc-proyecto-final-investing-ai-lab15"
+url: "https://mbaernestocr-tech.github.io/ihc-proyecto-final-investing-ai-lab15/"
+keywords: [hci, github-pages, github-actions, final-project, usability, accessibility, education]

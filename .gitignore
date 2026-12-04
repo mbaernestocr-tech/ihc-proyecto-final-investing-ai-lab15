@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
+descargas_prueba/
+node_modules/
+# salidas del notebook al ejecutarlo en notebooks/
+/notebooks/fig_15_*.png
+/notebooks/notas_finales_*
+# exportaciones de los ejercicios HTML con datos de equipos (nunca se suben)
+/html/*.csv
+/html/*.json

@@ -1,0 +1,114 @@
+@startuml
+' =============================================
+' PROTOCOLO v2 (BLANCO, IMPRIMIBLE) DE DIAGRAMA DE COMPONENTES - BATD
+' =============================================
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam Padding 10
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+ 
+' --- NEGRITAS GLOBALES ---
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+ 
+' --- FLECHAS ---
+skinparam ArrowColor darkgreen
+skinparam ArrowFontStyle bold
+ 
+' --- COMPONENTE ---
+skinparam component {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+ 
+' --- INTERFAZ ---
+skinparam interface {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+ 
+' --- PAQUETE ---
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    BorderThickness 2
+}
+ 
+' --- NODO ---
+skinparam node {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- DATABASE ---
+skinparam database {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- CLOUD ---
+skinparam cloud {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+ 
+' --- RECTANGLE (agrupador auxiliar) ---
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    RoundCorner 10
+}
+ 
+' --- NOTAS ---
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Componentes de la Arquitectura Desplegada de Investing AI
+package "Repositorio publico en GitHub" {
+  [Pipeline Python] as PY
+  [Paginas HTML, CSS y JS] as WEB
+  database "data_real y data (DataLab)" as JSON
+}
+package "GitHub Actions" {
+  [Workflow Actualizar datos] as ACT
+  [Workflow QA] as QA
+}
+cloud "GitHub Pages" as PAGES
+cloud "Yahoo Finance" as YF
+node "Navegador de la persona" as NAV
+ACT --> PY : ejecuta cada dia habil
+YF --> PY : precios
+PY --> JSON : escribe y valida contrato
+QA --> WEB : pruebas de unidad, datos, accesibilidad y navegador
+JSON --> PAGES : publica
+WEB --> PAGES : publica
+PAGES --> NAV : sirve sitio estatico
+NAV --> JSON : lee con EIA.datos
+@enduml

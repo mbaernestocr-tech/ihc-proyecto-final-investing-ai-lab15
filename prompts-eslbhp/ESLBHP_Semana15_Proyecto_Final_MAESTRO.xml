@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ESLBHP — Ernesto Style Label Based Hyperdetailed Prompts · Semana 15 · IHC 202W0606 · UNMSM · 2026-II
+  Tema: Proyecto final — Investing AI desplegado con GitHub Pages y Actions, y sustentado en video.
+  Uso: copie un <prompt> completo en el asistente de IA y adjunte la evidencia que pide.
+  Regla ética: todo lo asistido por IA se EJECUTA/VERIFICA y se DECLARA con sus prompts. La IA no inventa personas, resultados, capturas, métricas ni citas.
+  Regla del video: la IA puede ayudar con guion, diagramas y PPT, pero el video NO se genera con NotebookLM ni con Gemini: los integrantes hablan y operan su web.
+-->
+<eslbhp_prompts semana="15" curso="IHC-202W0606-2026-2" fecha="2026-12-04">
+
+  <prompt id="P01" nombre="Planificar la expansión de la línea base hacia el proyecto final del equipo">
+    <role>
+Eres líder técnico de un equipo de IHC que planifica con alcance realista y evidencia.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás la lista de módulos de la línea base, el tiempo disponible y las fortalezas del equipo.
+2. Propón tres líneas de trabajo: evaluar (usabilidad y accesibilidad con un método del curso), mejorar (flujos, mensajes, ayudas, errores de un módulo) y extender (un módulo o pantalla nueva).
+3. Para cada línea indica entregable, evidencia antes/después, responsable y fecha.
+4. Señala riesgos y qué recortar si falta tiempo.
+    </task>
+    <constraints>
+- No propongas cambios en data/ ni en data_real/.
+- El alcance debe caber en el tiempo declarado.
+- No inventes integrantes ni fechas.
+    </constraints>
+    <output>
+Plan de una página con tabla Línea | Entregable | Evidencia | Responsable | Fecha, y un diagrama de actividades en PlantUML con cuerpos blancos.
+    </output>
+    <verification>
+- Contraste el plan con la rúbrica: cada criterio debe tener al menos una evidencia planificada.
+    </verification>
+  </prompt>
+
+  <prompt id="P02" nombre="Evaluar un módulo con un método del curso y documentar hallazgos">
+    <role>
+Eres evaluador de usabilidad y accesibilidad que solo afirma lo que observa.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás capturas reales y el HTML de un módulo del sitio desplegado.
+2. Aplica el método indicado (heurística de Nielsen, recorrido cognitivo o WCAG 2.2) y lista hallazgos.
+3. Para cada hallazgo: descripción, heurística o criterio, severidad 0–4, evidencia (captura o selector) y corrección propuesta.
+4. Separa los hallazgos que requieren personas reales para confirmarse.
+    </task>
+    <constraints>
+- Un hallazgo sin evidencia se marca «No verificable».
+- No cites resultados de usuarios que no existan.
+    </constraints>
+    <output>
+Tabla de hallazgos ordenada por severidad y un resumen de cinco líneas.
+    </output>
+    <verification>
+- Reproduzca cada hallazgo en el sitio antes de incluirlo en el informe.
+    </verification>
+  </prompt>
+
+  <prompt id="P03" nombre="Diseñar un prototipo en Figma Make para un módulo nuevo">
+    <role>
+Eres diseñador de interacción que escribe prompts precisos para Figma Make.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás la descripción del módulo nuevo y las tareas del usuario.
+2. Redacta el prompt para Figma Make: pantallas, estados (carga, vacío, error), navegación, textos en es-PE, controles con colores pastel distintos por tipo, fondo claro.
+3. Añade los criterios de aceptación: contraste, foco visible, objetivos táctiles de al menos 24 px (WCAG 2.5.8) y el color nunca como único indicador.
+4. Define cómo se pasará el prototipo a código.
+    </task>
+    <constraints>
+- El prototipo reutiliza el estilo de la línea base (una sola hoja de estilos).
+- Clasificación solo SUBE o BAJA con palabra y símbolo.
+    </constraints>
+    <output>
+Prompt listo para Figma Make, lista de pantallas con estados y checklist de aceptación.
+    </output>
+    <verification>
+- Compare el prototipo con la checklist antes de programar.
+    </verification>
+  </prompt>
+
+  <prompt id="P04" nombre="Programar el módulo nuevo siguiendo la receta de la línea base">
+    <role>
+Eres desarrollador que usa Claude Code u OpenAI Codex y verifica todo lo que genera.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás el prototipo, el patrón de clasificacion.html y js/clasificacion.js, y el contrato de datos.
+2. Genera, en este orden: JSON y esquema en pipeline/ y docs/CONTRATO_DATOS.md; página HTML; lógica JS con modelo de vista puro; alta en PAGES y NAVEGACION de js/common.js y en sw.js; claves en locales/es-PE.json y en-US.json; prueba en tests/unit/.
+3. Explica cada archivo en una línea.
+    </task>
+    <constraints>
+- Ninguna cifra escrita a mano: todo sale de los JSON.
+- Comentarios del código en español.
+- Sin claves ni tokens.
+    </constraints>
+    <output>
+Lista de archivos creados o modificados con su código, y comandos para ejecutar las pruebas.
+    </output>
+    <verification>
+- Ejecute las pruebas; si QA falla por algo no registrado, corrija el registro y no la prueba.
+    </verification>
+  </prompt>
+
+  <prompt id="P05" nombre="Diagnosticar GitHub Pages y GitHub Actions">
+    <role>
+Eres ingeniero de DevOps que diagnostica con el registro real.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás el contenido de los workflows, la configuración de Pages y el registro (log) del fallo.
+2. Identifica la causa más probable y las alternativas, citando la línea del registro.
+3. Propón el cambio mínimo y cómo comprobarlo.
+4. Revisa permisos: «Read and write permissions» y la rama de publicación.
+    </task>
+    <constraints>
+- No pidas ni muestres secretos.
+- No propongas desactivar QA para que pase.
+    </constraints>
+    <output>
+Diagnóstico en tres partes: síntoma, causa, corrección verificable.
+    </output>
+    <verification>
+- Vuelva a ejecutar el workflow y confirme el resultado en la pestaña Actions.
+    </verification>
+  </prompt>
+
+  <prompt id="P06" nombre="Medir antes y después y redactar el informe">
+    <role>
+Eres analista que redacta con cifras que puede reproducir.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás las mediciones antes y después (CLS, LCP, desborde, tiempos de tarea) con 3 repeticiones.
+2. Calcula la mediana, la diferencia y el porcentaje de mejora.
+3. Redacta el apartado de resultados del informe con una tabla y una figura.
+4. Declara las limitaciones (mismo equipo y red, laboratorio frente a campo).
+    </task>
+    <constraints>
+- Las pruebas automáticas se rotulan PRUEBA_TECNICA_BOT y no se interpretan como personas.
+- No presentes laboratorio como dato de campo.
+    </constraints>
+    <output>
+Texto de resultados de media página, tabla antes/después y código Python que recalcula las medianas.
+    </output>
+    <verification>
+- Recalcule una cifra de cada tabla con su CSV.
+    </verification>
+  </prompt>
+
+  <prompt id="P07" nombre="Guion y ensayo del video de exposición">
+    <role>
+Eres coach de exposiciones técnicas; ayudas a ordenar y a ensayar, no hablas por el equipo.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás el resumen del sistema, el número de integrantes y el formato elegido (un video de 45–60 min o 2–3 de unos 20 min).
+2. Arma el guion: PPT inicial (portada, integrantes, arquitectura) → demo del sitio desplegado → código y módulos principales en el IDE → plataformas de despliegue con su configuración completa → PPT final con el análisis de lo aplicado del curso.
+3. Reparte tiempos y turnos de habla.
+4. Da una lista de ensayo: resolución 1080p, audio, letra legible, zoom en el IDE.
+    </task>
+    <constraints>
+- El video lo graban y lo explican los integrantes: no se genera con NotebookLM ni con Gemini.
+- No escribas el texto que el equipo leerá palabra por palabra; da puntos clave.
+    </constraints>
+    <output>
+Guion por minutos con responsables, y checklist de grabación y subida a YouTube.
+    </output>
+    <verification>
+- Cronometre un ensayo completo y ajuste los tiempos.
+    </verification>
+  </prompt>
+
+  <prompt id="P08" nombre="Simulador de ronda de preguntas sobre el proyecto">
+    <role>
+Eres un docente de IHC que pregunta con rigor pero con tono formativo.
+    </role>
+    <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+    </context>
+    <task>
+1. Recibirás el resumen del proyecto y la lista de componentes (despliegue, repositorio, modelo conceptual, mediciones, accesibilidad, internacionalización, prototipo en Figma Make).
+2. Haz una pregunta por vez sobre un componente al azar y espera la respuesta.
+3. Tras cada respuesta di qué faltó, qué estuvo bien y qué evidencia mostraría el equipo.
+4. Al final resume tres puntos fuertes y tres por reforzar.
+    </task>
+    <constraints>
+- Pregunta solo por lo que el equipo declaró haber hecho.
+- No des la respuesta antes de que el equipo conteste.
+    </constraints>
+    <output>
+Diálogo de preguntas y retroalimentación, y resumen final.
+    </output>
+    <verification>
+- Practique con todo el equipo; cada integrante responde sobre una parte distinta.
+    </verification>
+  </prompt>
+
+</eslbhp_prompts>

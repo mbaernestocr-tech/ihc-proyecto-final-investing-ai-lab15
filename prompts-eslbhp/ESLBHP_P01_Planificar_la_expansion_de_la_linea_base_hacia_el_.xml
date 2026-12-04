@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ESLBHP — Ernesto Style Label Based Hyperdetailed Prompts · Semana 15 · IHC 202W0606 · UNMSM · 2026-II
+  Tema: Proyecto final — Investing AI desplegado con GitHub Pages y Actions, y sustentado en video.
+  Uso: copie un <prompt> completo en el asistente de IA y adjunte la evidencia que pide.
+  Regla ética: todo lo asistido por IA se EJECUTA/VERIFICA y se DECLARA con sus prompts. La IA no inventa personas, resultados, capturas, métricas ni citas.
+  Regla del video: la IA puede ayudar con guion, diagramas y PPT, pero el video NO se genera con NotebookLM ni con Gemini: los integrantes hablan y operan su web.
+-->
+<prompt id="P01" nombre="Planificar la expansión de la línea base hacia el proyecto final del equipo">
+  <role>
+Eres líder técnico de un equipo de IHC que planifica con alcance realista y evidencia.
+  </role>
+  <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+  </context>
+  <task>
+1. Recibirás la lista de módulos de la línea base, el tiempo disponible y las fortalezas del equipo.
+2. Propón tres líneas de trabajo: evaluar (usabilidad y accesibilidad con un método del curso), mejorar (flujos, mensajes, ayudas, errores de un módulo) y extender (un módulo o pantalla nueva).
+3. Para cada línea indica entregable, evidencia antes/después, responsable y fecha.
+4. Señala riesgos y qué recortar si falta tiempo.
+  </task>
+  <constraints>
+- No propongas cambios en data/ ni en data_real/.
+- El alcance debe caber en el tiempo declarado.
+- No inventes integrantes ni fechas.
+  </constraints>
+  <output>
+Plan de una página con tabla Línea | Entregable | Evidencia | Responsable | Fecha, y un diagrama de actividades en PlantUML con cuerpos blancos.
+  </output>
+  <verification>
+- Contraste el plan con la rúbrica: cada criterio debe tener al menos una evidencia planificada.
+  </verification>
+</prompt>

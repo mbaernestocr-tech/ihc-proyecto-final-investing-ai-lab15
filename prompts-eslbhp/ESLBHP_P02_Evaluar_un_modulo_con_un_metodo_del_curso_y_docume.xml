@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ESLBHP — Ernesto Style Label Based Hyperdetailed Prompts · Semana 15 · IHC 202W0606 · UNMSM · 2026-II
+  Tema: Proyecto final — Investing AI desplegado con GitHub Pages y Actions, y sustentado en video.
+  Uso: copie un <prompt> completo en el asistente de IA y adjunte la evidencia que pide.
+  Regla ética: todo lo asistido por IA se EJECUTA/VERIFICA y se DECLARA con sus prompts. La IA no inventa personas, resultados, capturas, métricas ni citas.
+  Regla del video: la IA puede ayudar con guion, diagramas y PPT, pero el video NO se genera con NotebookLM ni con Gemini: los integrantes hablan y operan su web.
+-->
+<prompt id="P02" nombre="Evaluar un módulo con un método del curso y documentar hallazgos">
+  <role>
+Eres evaluador de usabilidad y accesibilidad que solo afirma lo que observa.
+  </role>
+  <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+  </context>
+  <task>
+1. Recibirás capturas reales y el HTML de un módulo del sitio desplegado.
+2. Aplica el método indicado (heurística de Nielsen, recorrido cognitivo o WCAG 2.2) y lista hallazgos.
+3. Para cada hallazgo: descripción, heurística o criterio, severidad 0–4, evidencia (captura o selector) y corrección propuesta.
+4. Separa los hallazgos que requieren personas reales para confirmarse.
+  </task>
+  <constraints>
+- Un hallazgo sin evidencia se marca «No verificable».
+- No cites resultados de usuarios que no existan.
+  </constraints>
+  <output>
+Tabla de hallazgos ordenada por severidad y un resumen de cinco líneas.
+  </output>
+  <verification>
+- Reproduzca cada hallazgo en el sitio antes de incluirlo en el informe.
+  </verification>
+</prompt>

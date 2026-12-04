@@ -1,0 +1,7 @@
+﻿clave,criterio,peso_pct,puntos,excelente_100,bueno_75,regular_50,insuficiente_25
+demo,Demo desplegada,20,4,Sitio público estable; todos los módulos funcionan de punta a punta,Funciona con fallas menores,Varios módulos fallan,No hay demo pública
+repo_actions,Repositorio y Actions,15,3,"Público, historial claro, Pages y Actions funcionando, QA en verde, README propio",Público con Actions parcialmente funcionando,Repositorio sin Actions o QA en rojo,No es público o no existe
+arquitectura_codigo,Arquitectura y código,20,4,"Módulos nuevos propios, explicados en el IDE, con pruebas",Módulos propios con explicación parcial,Cambios mínimos o sin explicar,Sin aporte propio visible
+aplicacion_curso,Aplicación de los temas del curso,20,4,Temas T03–T14 visibles y con evidencia,La mayoría de los temas visibles,Pocos temas visibles,Ninguno visible
+video,Video,15,3,"Estructura, duración, resolución y audio claros; los alumnos hablan y operan la web",Cumple con fallas de audio o de duración,Falta una parte del guion,No hay video o fue generado con IA
+informe,Informe final,10,2,"Completo, con mediciones antes/después y declaración de IA",Completo sin mediciones,Incompleto,No entregado

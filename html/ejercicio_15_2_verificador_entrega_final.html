@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="es-PE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>15.2 Verificador de la entrega final</title><style>
+:root{--fg:#1d2333;--line:#c4cbe0;--acc:#27408b;--mint:#d4f3e2;--mint2:#a9e5c6;--lav:#e4defc;--lav2:#c9bdf5;--peach:#ffe4d0;--peach2:#ffc9a3;--sky:#d6eafd;--sky2:#a8d3f8;--pink:#ffdce8;--pink2:#ffb8d1;--sun:#fff3bf;--sun2:#ffe27a}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--fg);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+.pagina{max-width:1100px;margin:0 auto;padding:14px 18px}h1{font-size:1.4rem;margin:.2rem 0}h2{font-size:1.15rem;margin:.2rem 0 .5rem}
+.panel{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;background:#fff}
+.aviso{border-left:5px solid var(--sky2);background:var(--sky);padding:8px 12px;border-radius:6px;margin:8px 0}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+label{font-weight:600}input[type=text],input[type=number],textarea,select{font:inherit;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:34px;background:#fff}
+select{background:var(--lav)}input[type=text]:focus,input[type=number]:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button{font:inherit;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:36px;cursor:pointer}
+.b-mint{background:var(--mint)}.b-sky{background:var(--sky)}.b-peach{background:var(--peach)}.b-lav{background:var(--lav)}.b-pink{background:var(--pink)}.b-sun{background:var(--sun)}
+button:hover{filter:brightness(.96)}
+.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button[aria-pressed=true]{font-weight:700;border:2px solid var(--acc)}
+.seg .s{background:var(--mint)}.seg .p{background:var(--sun)}.seg .n{background:var(--pink)}
+input[type=range]{accent-color:#7a63d6;width:220px}input[type=checkbox]{accent-color:#2e9e6b;width:18px;height:18px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--sky)}
+.tabla{overflow-x:auto}.ok::before{content:"✔ ";font-weight:700}.mal::before{content:"✘ ";font-weight:700}.pend::before{content:"… "}
+.ok{background:var(--mint)}.mal{background:var(--pink)}.pend{background:var(--sun)}
+.cron{font-size:1.6rem;font-variant-numeric:tabular-nums;background:var(--peach);padding:2px 12px;border-radius:8px}
+nav a{display:inline-block;margin-right:8px;padding:3px 10px;border-radius:8px;background:var(--lav);color:var(--fg);text-decoration:none}
+nav a[aria-current]{background:var(--lav2);font-weight:700}
+.peq{font-size:.85rem;opacity:.85}
+input[type=text],textarea,select{max-width:100%}.fila>input[type=text]{flex:1 1 180px;min-width:0}textarea{width:100%}.seg{white-space:nowrap}input[type=range]{max-width:100%}
+@media (max-width:480px){.panel{padding:8px}.pagina{padding:8px}.cron{font-size:1.3rem}}
+</style></head><body><div class="pagina"><h1>15.2 Verificador de la entrega final</h1><nav aria-label="Ejercicios de la Sesión 15"><a href="26.12.04.W15.T15_ejercicio_15_1_tablero_revision_avances.html">15.1 Tablero de avances</a><a href="26.12.04.W15.T15_ejercicio_15_2_verificador_entrega_final.html" aria-current="page">15.2 Verificador de entrega</a><a href="26.12.04.W15.T15_ejercicio_15_3_rubrica_proyecto_final.html">15.3 Rúbrica final</a></nav><div class="aviso">Material educativo del curso IHC (UNMSM-FISI). Funciona sin servidor y <strong>no guarda ni envía datos</strong>: todo queda en esta página hasta que usted exporte el CSV. Los precios y predicciones de Investing AI son sintéticos o de fuente declarada; nada es asesoría de inversión.</div>
+<div class="panel"><h2>Datos de su entrega</h2>
+<div class="fila"><label for="pages">URL del sitio (GitHub Pages)</label><input type="text" id="pages" size="60" placeholder="https://usuario.github.io/repositorio/"></div>
+<div class="fila"><label for="repo">URL del repositorio público</label><input type="text" id="repo" size="60" placeholder="https://github.com/usuario/repositorio"></div>
+<div class="fila"><label for="modo">Formato del video</label><select id="modo"><option value="1">Un solo video (45 a 60 min)</option><option value="2">Dos videos (≈20 min cada uno)</option><option value="3">Tres videos (≈20 min cada uno)</option></select>
+<label for="res">Resolución</label><select id="res"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></div>
+<div id="vids"></div></div>
+<div class="panel"><h2>Lista de verificación</h2>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="pagesact"> Pages activo y el sitio abre sin errores</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="actions"> Actions habilitadas; «Actualizar datos reales» ejecutado al menos una vez</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="qa"> QA en verde en la rama principal</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="readme"> README con las URL de su equipo (no las de la línea base)</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="lic"> Licencia CC BY 4.0 y atribución conservadas; commit de partida declarado</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="ia"> Uso de IA declarado con los prompts</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="ppt"> PPT del video (.pptx y .pdf) lista</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="inf"> Informe final con mediciones antes/después</label></div>
+<div class="fila"><label><input type="checkbox" class="chk" data-k="notebook"> El video no es uno generado con NotebookLM ni con Gemini; los integrantes hablan y operan la web</label></div></div>
+<div class="fila"><button class="b-mint" id="eval">Verificar</button><button class="b-pink" id="exp">Exportar CSV</button></div>
+<div class="panel"><h2>Resultado</h2><div id="sal" aria-live="polite" class="tabla"><p>Pulse «Verificar».</p></div></div>
+</div><script>
+function csv(filas){return '\ufeff'+filas.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function bajar(nombre,filas){const b=new Blob([csv(filas)],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function semilla(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const $=id=>document.getElementById(id);const BASE_P='mbaernestocr-tech.github.io/w14-investing-ai-linea-base',BASE_R='mbaernestocr-tech/w14-investing-ai-linea-base';
+const RE_P=/^https:\/\/([a-z0-9-]+)\.github\.io\/([A-Za-z0-9._-]+)\/?$/i,RE_R=/^https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)(?:\.git)?\/?$/,RE_Y=/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{11}/;
+function pintaVids(){const n=+$('modo').value;let h='';for(let i=1;i<=n;i++)h+='<div class="fila"><label for="v'+i+'">Video '+i+' (URL de YouTube)</label><input type="text" id="v'+i+'" size="44"><label for="m'+i+'">Minutos</label><input type="number" id="m'+i+'" min="1" max="180" value="'+(n===1?50:20)+'" style="width:80px"></div>';$('vids').innerHTML=h}
+$('modo').onchange=pintaVids;pintaVids();
+function verificar(){const R=[];const add=(k,ok,t,d)=>R.push({k,ok,t,d});const p=$('pages').value.trim(),r=$('repo').value.trim();
+ const mp=RE_P.exec(p),mr=RE_R.exec(r);
+ add('pages_formato',!!mp,'La URL de Pages tiene el formato usuario.github.io/repositorio',mp?'':'Revise el formato');
+ add('repo_formato',!!mr,'La URL del repositorio tiene el formato github.com/usuario/repositorio',mr?'':'Revise el formato');
+ if(mp&&mr){add('coincide',mp[1].toLowerCase()===mr[1].toLowerCase()&&mp[2].toLowerCase()===mr[2].toLowerCase(),'Sitio y repositorio corresponden a la misma cuenta y nombre','Pages: '+mp[1]+'/'+mp[2]+' · Repo: '+mr[1]+'/'+mr[2])}
+ const esBase=(mp&&(mp[1]+'.github.io/'+mp[2]).toLowerCase()===BASE_P)||(mr&&(mr[1]+'/'+mr[2]).toLowerCase()===BASE_R);
+ add('no_base',!!(mp||mr)&&!esBase,'Es el despliegue propio del equipo, no el de la línea base',esBase?'Apunta a la línea base del docente':'');
+ const n=+$('modo').value;let tot=0,vok=true;for(let i=1;i<=n;i++){const u=$('v'+i).value.trim(),m=+$('m'+i).value||0;tot+=m;if(!RE_Y.test(u))vok=false}
+ add('videos_url',vok,'Las URL de los videos son de YouTube',vok?'':'Use https://www.youtube.com/watch?v=… o https://youtu.be/…');
+ let okd=false;if(n===1)okd=tot>=45&&tot<=60;else{okd=true;for(let i=1;i<=n;i++){const m=+$('m'+i).value;if(m<15||m>25)okd=false}}
+ add('duracion',okd,n===1?'Duración entre 45 y 60 min':'Cada video dura unos 20 min (15 a 25)','Total declarado: '+tot+' min');
+ add('resolucion',+$('res').value>=720,'Resolución de 720p o más (recomendado 1080p)','Declarada: '+$('res').value+'p');
+ document.querySelectorAll('.chk').forEach(c=>add(c.dataset.k,c.checked,c.parentElement.textContent.trim(),''));
+ return R}
+function pinta(R){const ok=R.filter(x=>x.ok).length;$('sal').innerHTML='<p><strong>'+ok+' de '+R.length+' verificaciones cumplidas.</strong></p><table><thead><tr><th>Estado</th><th>Verificación</th><th>Detalle</th></tr></thead><tbody>'+R.map(x=>'<tr><td class="'+(x.ok?'ok':'mal')+'">'+(x.ok?'Cumple':'Falta')+'</td><td>'+esc(x.t)+'</td><td>'+esc(x.d)+'</td></tr>').join('')+'</tbody></table>'}
+window.VER={verificar};$('eval').onclick=()=>{window.ULT=verificar();pinta(window.ULT)};
+$('exp').onclick=()=>{const R=window.ULT||verificar();bajar('verificacion_entrega_final.csv',[['clave','cumple','verificacion','detalle'],...R.map(x=>[x.k,x.ok?'SI':'NO',x.t,x.d])])};</script></body></html>

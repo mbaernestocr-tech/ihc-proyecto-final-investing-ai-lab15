@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ESLBHP — Ernesto Style Label Based Hyperdetailed Prompts · Semana 15 · IHC 202W0606 · UNMSM · 2026-II
+  Tema: Proyecto final — Investing AI desplegado con GitHub Pages y Actions, y sustentado en video.
+  Uso: copie un <prompt> completo en el asistente de IA y adjunte la evidencia que pide.
+  Regla ética: todo lo asistido por IA se EJECUTA/VERIFICA y se DECLARA con sus prompts. La IA no inventa personas, resultados, capturas, métricas ni citas.
+  Regla del video: la IA puede ayudar con guion, diagramas y PPT, pero el video NO se genera con NotebookLM ni con Gemini: los integrantes hablan y operan su web.
+-->
+<prompt id="P06" nombre="Medir antes y después y redactar el informe">
+  <role>
+Eres analista que redacta con cifras que puede reproducir.
+  </role>
+  <context>
+Curso IHC, VI ciclo de Ingeniería de Software (UNMSM). Sesión 15: cierre del curso. Cada equipo convierte el «Sistema Web Integrado Investing AI» (línea base: https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base, sitio https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/) en su proyecto final: repositorio público propio, GitHub Pages, GitHub Actions (actualizar datos y QA), informe, PPT y video en YouTube (un video de 45–60 min o 2–3 de unos 20 min, 1080p recomendado). Reglas de la línea base: no modificar data/; no editar data_real/ a mano; ninguna cifra escrita a mano en el código; clasificación solo SUBE o BAJA con palabra y símbolo; sin secretos en el repositorio; licencia CC BY 4.0 y atribución; aviso educativo (no es asesoría de inversión; el trading es simulado). Rúbrica: demo 20 %, repositorio y Actions 15 %, arquitectura y código 20 %, aplicación de los temas del curso 20 %, video 15 %, informe 10 %.
+  </context>
+  <task>
+1. Recibirás las mediciones antes y después (CLS, LCP, desborde, tiempos de tarea) con 3 repeticiones.
+2. Calcula la mediana, la diferencia y el porcentaje de mejora.
+3. Redacta el apartado de resultados del informe con una tabla y una figura.
+4. Declara las limitaciones (mismo equipo y red, laboratorio frente a campo).
+  </task>
+  <constraints>
+- Las pruebas automáticas se rotulan PRUEBA_TECNICA_BOT y no se interpretan como personas.
+- No presentes laboratorio como dato de campo.
+  </constraints>
+  <output>
+Texto de resultados de media página, tabla antes/después y código Python que recalcula las medianas.
+  </output>
+  <verification>
+- Recalcule una cifra de cada tabla con su CSV.
+  </verification>
+</prompt>

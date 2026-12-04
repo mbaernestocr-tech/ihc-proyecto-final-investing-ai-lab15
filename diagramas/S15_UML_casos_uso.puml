@@ -1,0 +1,64 @@
+@startuml
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+}
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 12
+}
+skinparam rectangle {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 14
+    RoundCorner 10
+}
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+
+title Diagrama de Casos de Uso del Proyecto Final de Investing AI
+left to right direction
+actor "Equipo de estudiantes" as E
+actor "Docente" as Doc
+actor "Persona usuaria" as U
+rectangle "Proyecto final" {
+  usecase "Personalizar la linea base" as U1
+  usecase "Evaluar usabilidad y accesibilidad" as U2
+  usecase "Prototipar y programar modulo nuevo" as U3
+  usecase "Desplegar con Pages y Actions" as U4
+  usecase "Grabar y publicar video" as U5
+  usecase "Revisar avances al azar" as U6
+  usecase "Calificar con la rubrica" as U7
+  usecase "Consultar predicciones simuladas" as U8
+}
+E --> U1
+E --> U2
+E --> U3
+E --> U4
+E --> U5
+Doc --> U6
+Doc --> U7
+U --> U8
+U3 ..> U2 : <<include>>
+U5 ..> U4 : <<include>>
+U7 ..> U6 : <<extend>>
+@enduml

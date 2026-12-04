@@ -1,0 +1,55 @@
+@startuml
+skinparam style strictuml
+skinparam RoundCorner 15
+skinparam defaultFontName "Arial"
+skinparam backgroundColor white
+skinparam Shadowing false
+skinparam dpi 300
+skinparam ArrowThickness 1.5
+skinparam defaultFontStyle bold
+skinparam noteFontStyle bold
+skinparam ArrowColor darkgreen
+skinparam activity {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+    FontSize 13
+}
+skinparam activityDiamond {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+}
+skinparam noteBackgroundColor #FFFFFF
+skinparam noteBorderColor black
+skinparam noteFontColor #000000
+skinparam partition {
+    BackgroundColor #FFFFFF
+    BorderColor black
+    FontColor black
+    FontStyle bold
+}
+
+title Diagrama de Actividades del Flujo de Trabajo del Equipo hasta el Entregable Final
+start
+:Copiar la linea base a un repositorio publico propio;
+:Activar Pages y Actions y ejecutar la primera actualizacion;
+:Evaluar usabilidad y accesibilidad, registrar hallazgos y medir el estado inicial;
+repeat
+  :Disenar el prototipo en Figma Make;
+  :Programar el modulo con asistencia de IA declarada;
+  :Probar en el navegador;
+  if (¿QA en verde?) then (sí)
+    :Integrar a la rama principal;
+  else (no)
+    :Corregir y volver a probar;
+  endif
+repeat while (¿quedan mejoras?) is (sí)
+:Medir de nuevo y comparar antes y despues;
+:Redactar informe y preparar la PPT;
+:Grabar y subir el video a YouTube;
+:Entregar URL, repositorio, video, PPT, codigo e informe;
+stop
+@enduml
